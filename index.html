@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LockOut — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0F0F12;
+      --border: rgba(255,255,255,0.08);
+      --text: #F2F2F4;
+      --muted: #9A9AA0;
+      --accent: #39FF14;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 96px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid rgba(57,255,20,0.32);
+      background: rgba(57,255,20,0.10);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 18px 0 6px;
+    }
+    h1 span { color: var(--accent); }
+    .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 40px; }
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 36px 0 12px;
+      letter-spacing: -0.01em;
+    }
+    p, li { color: var(--text); font-size: 15px; }
+    ul { padding-left: 22px; }
+    li { margin: 6px 0; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin: 18px 0;
+    }
+    .key { color: var(--accent); font-weight: 700; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">▲ Privacy Policy</span>
+    <h1>Lock<span>Out</span> Privacy Policy</h1>
+    <p class="subtitle">Last updated: May 9, 2026</p>
+
+    <div class="card">
+      <p>
+        LockOut is a screen-time discipline app — you block apps, then earn them back by doing pushups or squats counted by the camera. This page explains exactly what data we touch and why.
+      </p>
+    </div>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><span class="key">Account info</span> — when you sign in with Apple, Google, or email, we receive your display name and email from the provider via Firebase Authentication. We do not see or store your password.</li>
+      <li><span class="key">Exercise + elixir data</span> — completed reps, streaks, achievements, and the elixir you earn are stored locally on your device. If you're signed in, they're also synced to Firestore so the leaderboard works.</li>
+      <li><span class="key">Friend data</span> — friend codes, friend lists, and pending friend requests are stored in Firestore so connections sync across your devices.</li>
+      <li><span class="key">Schedule + block configuration</span> — what you block and when. Stored locally; mirrored to Firestore when signed in for backup.</li>
+    </ul>
+
+    <h2>What we don't collect</h2>
+    <ul>
+      <li><span class="key">No camera footage leaves your device.</span> Pose detection runs on-device using Apple's Vision framework. Frames are never uploaded.</li>
+      <li><span class="key">No browsing or app-usage tracking.</span> The Apple Family Controls / Screen Time tokens we use to apply shields are opaque to us — we never see which apps you actually open or how long.</li>
+      <li><span class="key">No advertising IDs, no analytics SDKs, no third-party trackers.</span></li>
+      <li><span class="key">We never sell your data.</span> Period.</li>
+    </ul>
+
+    <h2>Where your data lives</h2>
+    <p>
+      Locally on your device (UserDefaults inside the app's App Group container) and, when you're signed in, in Google Cloud Firestore under collections prefixed <code>lockout_</code>. Authentication is handled by Firebase Auth.
+    </p>
+
+    <h2>Leaderboard</h2>
+    <p>
+      The leaderboard shows your display name, total elixir, weekly elixir, current streak, and tier. Anyone signed in to LockOut can see this. If you don't want to appear, sign out — the leaderboard entry is removed.
+    </p>
+
+    <h2>Notifications</h2>
+    <p>
+      LockOut may send local notifications (e.g. "your scheduled block ended — open LockOut and earn it back"). These are generated on your device. We don't send remote push notifications.
+    </p>
+
+    <h2>Account deletion</h2>
+    <p>
+      Open LockOut → Settings → Delete Account. This removes your Firebase Auth account, your <code>lockout_users/&lt;uid&gt;</code> document and all sub-collections, and your <code>lockout_leaderboard/&lt;uid&gt;</code> entry. Local app preferences remain on the device until you uninstall.
+    </p>
+    <p>
+      Need a manual deletion? Email <a href="mailto:brianpcoleman@gmail.com">brianpcoleman@gmail.com</a>.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      LockOut is rated 4+ but is not directed at children under 13. We don't knowingly collect personal data from children under 13. If you believe a child has signed up, contact us and we'll remove the account.
+    </p>
+
+    <h2>Changes</h2>
+    <p>
+      Material changes to this policy will be reflected on this page with an updated date. Continued use after a change means you accept the updated policy.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions, concerns, or deletion requests: <a href="mailto:brianpcoleman@gmail.com">brianpcoleman@gmail.com</a>.
+    </p>
+
+    <footer>
+      <span>© 2026 Reid Coleman · LockOut</span>
+      <span>Hosted on GitHub Pages</span>
+    </footer>
+  </main>
+</body>
+</html>
